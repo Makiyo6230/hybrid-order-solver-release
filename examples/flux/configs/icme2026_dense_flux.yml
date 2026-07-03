@@ -1,0 +1,42 @@
+# Dense FLUX reference used for MSE/PSNR comparison.
+
+use_adaptive_solver: false
+
+mlp:
+  is_enabled: false
+  is_fp8: false
+  top_keys: 1.0
+  random_keys: 0.0
+  full_step_every: 1
+  block_mask_cache: 0
+  first_n_dense_layers: 100
+  provider: triton
+
+attn:
+  is_enabled: false
+  top_keys: 1.0
+  full_step_every: 1
+  full_step_schedule: ~
+  first_n_dense_layers: 100
+  recompute_mask: false
+  should_compress_indices: false
+  provider: triton
+
+patchify:
+  is_enabled: false
+
+offloading:
+  global_disable_offloading: true
+  mlp.out_cache: false
+  mlp.indices: false
+  mlp.counts: false
+  mlp.sparse_act_T: false
+  mlp.blockmean_mid_cache: false
+  attn.out_cache: false
+  attn.indices: false
+  attn.counts: false
+  attn.lse_constants: false
+  text_encoders: true
+
+step_caching:
+  is_enabled: false

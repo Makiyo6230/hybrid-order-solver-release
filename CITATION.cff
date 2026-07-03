@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Hybrid-Order Solver for Sparse Diffusion Acceleration"
+message: "If you use this code, please cite the ICME 2026 paper."
+type: software
+authors:
+  - family-names: Lin
+    given-names: Jiahao
+  - family-names: Liu
+    given-names: Ying
+date-released: 2026-07-04
+license: MIT
+repository-code: "https://github.com/<your-org>/<your-repo>"
+preferred-citation:
+  type: conference-paper
+  title: "Hybrid-Order Solver for Sparse Diffusion Acceleration"
+  authors:
+    - family-names: Lin
+      given-names: Jiahao
+    - family-names: Liu
+      given-names: Ying
+  conference:
+    name: "IEEE International Conference on Multimedia and Expo"
+  year: 2026

@@ -1,0 +1,53 @@
+# ICME 2026 main method: Hybrid-Order Solver.
+# Dense/full-attention steps use Order-2; sparse steps use Order-1.
+
+use_adaptive_solver: true
+
+adaptive_solver:
+  solver_type: "dpmsolver++"
+  solver_order: 2
+  use_fixed_steps: true
+  num_fixed_steps: 50
+  use_mixed_order: true
+  mixed_order_schedule: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45]
+
+mlp:
+  is_enabled: true
+  is_fp8: false
+  top_keys: 0.3
+  random_keys: 0.05
+  full_step_every: 5
+  block_mask_cache: 2
+  first_n_dense_layers: 2
+  provider: triton
+
+attn:
+  is_enabled: true
+  top_keys: 0.15
+  full_step_every: 5
+  full_step_schedule: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45]
+  first_n_dense_layers: 2
+  recompute_mask: false
+  should_compress_indices: false
+  provider: triton
+
+patchify:
+  is_enabled: true
+  chunk_size_1: 8
+  chunk_size_2: 4
+
+offloading:
+  global_disable_offloading: false
+  mlp.out_cache: false
+  mlp.indices: false
+  mlp.counts: false
+  mlp.sparse_act_T: false
+  mlp.blockmean_mid_cache: false
+  attn.out_cache: false
+  attn.indices: false
+  attn.counts: false
+  attn.lse_constants: false
+  text_encoders: true
+
+step_caching:
+  is_enabled: false
