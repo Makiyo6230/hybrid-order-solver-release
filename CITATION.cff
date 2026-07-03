@@ -9,7 +9,7 @@ authors:
     given-names: Ying
 date-released: 2026-07-04
 license: MIT
-repository-code: "https://github.com/<your-org>/<your-repo>"
+repository-code: "https://github.com/Makiyo6230/hybrid-order-solver-release"
 preferred-citation:
   type: conference-paper
   title: "Hybrid-Order Solver for Sparse Diffusion Acceleration"

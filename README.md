@@ -105,11 +105,11 @@ bash install_evaluation_deps.sh
 
 On FLUX.1-dev with 2,000 MS-COCO samples, the paper reports:
 
-| Method | Speedup | CLIP | MSE | PSNR |
-| --- | ---: | ---: | ---: | ---: |
-| Dense FLUX | 1.00x | 31.07 | 0.0000 | reference |
-| Chipmunk + Euler | 2.15x | 31.07 | 0.0222 | 17.11 |
-| Ours | 2.06x | 31.63 | 0.0083 | 21.23 |
+| Method           | Speedup |  CLIP |    MSE |      PSNR |
+| ---------------- | ------: | ----: | -----: | --------: |
+| Dense FLUX       |   1.00x | 31.07 | 0.0000 | reference |
+| Chipmunk + Euler |   2.15x | 31.43 | 0.0222 |     17.11 |
+| Ours             |   2.06x | 31.63 | 0.0083 |     21.23 |
 
 Hardware, CUDA version, model cache location, and Hugging Face access can affect absolute latency.
 
